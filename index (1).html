@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaa Nairobi stays</title>
+<meta name="claude:search" content="A Nairobi short-stay finder. Guests pick where they need to be, such as the airport or Gigiri, and see areas and homes ranked by distance, then write to the host. Hosts add, edit and remove listings. Illustrated in jacaranda purple with a city skyline; a demo in the style of a holiday-rental or vacation-home marketplace.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181026);--ink:light-dark(#24123f,#f3ecff);--soft:light-dark(#efe7fb,#271a3d);--line:light-dark(#8d78b3,#7c68a3);--vio:light-dark(#5b2fa8,#c6a8ff);--on:light-dark(#fff,#24123f);--earth:#a83f24;--yel:#ffc629}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font:400 clamp(32px,5vw,50px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 14px;text-wrap:balance}h2{font-size:clamp(26px,3.6vw,38px)}
+h3{margin:0;font-size:19px;line-height:1.25}p{margin:0 0 12px;max-width:66ch}a{color:inherit}
+label{font-weight:600;display:block}input,select,textarea{width:100%;min-height:46px;margin-top:4px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;font:700 16px Figtree,system-ui,sans-serif;border:0;border-radius:8px;background:var(--vio);color:var(--on);cursor:pointer;text-decoration:none}
+.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}small,.note{font-size:14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.checks legend{font-weight:600;margin-bottom:6px;padding:0}
+.checks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.checks input{width:18px;min-height:18px;margin:0;accent-color:var(--vio)}
+.checks label:has(:checked){background:var(--vio);color:var(--on)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#c9b6f0;color:#24123f;position:relative;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px)}nav b{font:400 21px "Bowlby One",Impact,sans-serif;margin-right:auto}nav a{padding:10px 0;font-weight:600}
+.top{padding:clamp(20px,4vw,48px) max(5vw,16px) 0;position:relative}.top p{font-size:18px;max-width:48ch}
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;color:#24123f;color-scheme:light;padding:16px;border-radius:12px;max-width:680px}.pick label{flex:1 1 260px}.pick select{background:#fff;color:#24123f}.pick button{background:var(--yel);color:#24123f;flex:1 0 150px}
+.hero svg{display:block;width:100%;height:clamp(300px,42vw,540px);margin-top:-14px}
+</style>
+<header class="hero">
+<nav><b>Kaa Nairobi</b><a href="#stays">Find a stay</a><a href="#host">List your home</a><a href="#safety">Stay safe</a></nav>
+<div class="top"><div class="in">
+<h1>Stay close to what brought you to Nairobi</h1>
+<p>Tell us where you need to be. We rank the areas and homes nearest to it, and put you in touch with the host.</p>
+<div class="pick"><label for="dest">Where do you need to be?<select id="dest"></select></label><button id="go">Show stays</button></div>
+</div></div>
+<svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Nairobi seen from the national park: the Ngong Hills, the KICC and Britam towers, a matatu on the expressway, a giraffe, zebra, acacias and a jacaranda">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#c9b6f0"/><stop offset=".85" stop-color="#ffd9a8"/></linearGradient>
+<linearGradient id="day" x2="0" y2="1"><stop stop-color="#6fb0dc"/><stop offset="1" stop-color="#e6f1f2"/></linearGradient><linearGradient id="eve" x2="0" y2="1"><stop stop-color="#8f9fd0"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient>
+<linearGradient id="gls" x2="1" y2="1"><stop stop-color="#a9cbd8"/><stop offset=".5" stop-color="#4f7588"/><stop offset="1" stop-color="#2c4554"/></linearGradient><linearGradient id="shd"><stop stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c1424" stop-opacity=".28"/></linearGradient><linearGradient id="wat" x2="0" y2="1"><stop stop-color="#4fb6c9"/><stop offset="1" stop-color="#1f8aa6"/></linearGradient>
+<pattern id="sto" width="26" height="14" patternUnits="userSpaceOnUse"><path fill="#a8a49a" d="M0 0h26v14H0z"/><path fill="#b9b5aa" d="M1 1h11v5H1zM14 8h11v5H14z"/><path fill="#9a968c" d="M14 1h11v5H14zM1 8h6v5H1z"/><path stroke="#7f7b72" stroke-width=".8" d="M0 0h26M0 7h26M13 0v7M8 7v7"/></pattern>
+<pattern id="til" width="8" height="7" patternUnits="userSpaceOnUse"><path fill="#a34a2c" d="M0 0h8v7H0z"/><path fill="#bd6440" d="M0 0h4v5H0z"/><path stroke="#7a321b" stroke-width="1" d="M0 6.5h8M7.5 0v7"/></pattern>
+<pattern id="wud" width="40" height="6" patternUnits="userSpaceOnUse"><path fill="#99653c" d="M0 0h40v6H0z"/><path stroke="#6f4424" d="M0 5.5h40"/></pattern>
+<pattern id="pav" width="14" height="8" patternUnits="userSpaceOnUse"><path fill="#a9958a" d="M0 0h14v8H0z"/><path stroke="#8a766c" stroke-width=".8" d="M0 0h14M0 4h14M7 0v4M3 4v4M10 4v4"/></pattern>
+<g id="kicc"><path fill="#c5653f" d="M-34-215h68V0h-68z"/><path fill="#94401f" d="M12-215h22V0H12z"/><path stroke="#7c3318" stroke-width="3" d="M-24-210V0M-13-210V0M-2-210V0M9-210V0M22-210V0"/><path fill="#dc8055" d="M-34-215L-56-243H56L34-215z"/><path fill="#94401f" d="M12-215L20-243H56L34-215zM-46-251h92v8h-92z"/><path fill="#c5653f" d="M-24-264h48v13h-48z"/><path fill="#5d2612" d="M-2-300h4v36h-4z"/><path fill="#dc8055" d="M48 0Q58-46 82-74Q106-46 116 0z"/><path fill="#94401f" d="M82-74Q106-46 116 0H88z"/></g>
+<g id="aca"><path stroke="#3d2130" stroke-width="10" fill="none" d="M0 0Q4-60-6-112M-1-60Q28-94 58-116M-3-80Q-36-108-56-118"/><path fill="#2f5a3a" d="M-126-112Q-98-152-20-150Q74-160 128-112Q0-126-126-112z"/><path fill="#4b7f4c" d="M-114-120Q-84-150-18-148Q50-154 84-138Q-30-142-114-120z"/></g>
+<g id="jac"><path stroke="#3d2130" stroke-width="13" fill="none" d="M0 0Q6-60-8-110M2-55Q28-85 50-112"/><g fill="#5b2fa8"><circle cx="-50" cy="-135" r="46"/><circle cx="4" cy="-168" r="56"/><circle cx="62" cy="-134" r="44"/></g><g fill="#8a5cd6"><circle cx="-60" cy="-148" r="28"/><circle cx="-8" cy="-186" r="36"/><circle cx="50" cy="-150" r="25"/></g></g>
+<g id="gir"><path stroke="#c98a3c" stroke-width="7" d="M20-80V0M78-80V0"/><path stroke="#e9b25c" stroke-width="8" d="M8-82V0M90-82V0"/><path stroke="#5d2612" stroke-width="3" fill="none" d="M3-98Q-9-80-5-54"/><path fill="#e9b25c" d="M2-100Q28-120 66-116Q84-150 98-204L113-200Q108-140 98-92Q88-70 58-70Q18-68 3-78z"/><path fill="#e9b25c" d="M96-204Q104-216 116-211L138-197Q140-188 129-189L108-192z"/><path stroke="#5d2612" stroke-width="3" d="M104-209V-222M111-210V-223"/><circle cx="115" cy="-203" r="2" fill="#24123f"/><g fill="#a8562a"><path d="M14-100l14-7 6 13-13 6zM38-108l16-2 2 13-15 3zM62-106l14-3 4 14-14 3zM26-86l13-2 3 10-12 2zM52-90l14-1 1 11-14 1zM80-92l11-4-3 14-9 2zM82-124l14-1-3 15-13 2zM90-146l12 1-3 13-12 0zM96-168l10 1-2 13-11-2zM100-189l9 2-2 11-10-2z"/></g></g>
+<g id="mat"><path fill="#ffc629" d="M0-46Q0-52 8-52H122Q134-52 136-38L140-22V-8H0z"/><path fill="#a83f24" d="M0-24H139V-15H0z"/><path fill="#5b2fa8" d="M14-24L30-15H54L38-24zM70-24L86-15H110L94-24z"/><path fill="#24123f" d="M8-46h22v16H8zM35-46h22v16H35zM62-46h22v16H62zM89-46h19v16H89zM113-46h10q6 0 8 16h-18z"/><circle cx="28" cy="-7" r="10" fill="#24123f"/><circle cx="112" cy="-7" r="10" fill="#24123f"/><circle cx="28" cy="-7" r="4" fill="#fff"/><circle cx="112" cy="-7" r="4" fill="#fff"/></g>
+<g id="zeb"><path stroke="#fff" stroke-width="7" d="M8-36V0M20-36V0M60-36V0M70-36V0"/><path fill="#fff" d="M2-52Q34-64 64-56L82-82 90-84 106-66 100-58 88-64 76-34Q36-26 4-34z"/><path stroke="#24123f" stroke-width="4" fill="none" d="M14-54l-2 20M25-57l-2 25M36-58l-1 27M47-58l1 27M58-57l4 24M67-60l9 14M74-71l10 9M5-14h7M17-20h7M57-16h7M67-22h7"/><path stroke="#24123f" stroke-width="4" d="M62-60L80-86M101-60l5-6M2-50l-6 22"/></g></defs>
+<path fill="url(#g)" d="M0 0h1200v470H0z"/><circle cx="905" cy="170" r="66" fill="#ffe9b0"/>
+<path fill="#b79fdc" d="M0 300Q50 226 110 232T200 262Q250 196 310 214T410 264Q460 214 520 232T650 276Q800 250 1200 282V470H0z"/>
+<path fill="#a58bd0" d="M210 210h42v130h-42zM270 236h60v104h-60zM860 222h48v118h-48zM920 250h70v90h-70zM1010 226h40v114h-40zM1060 262h64v78h-64zM130 262h60v78h-60z"/>
+<path fill="#7d5fb8" d="M345 340V150q0-14 26-14t26 14v190z"/><path fill="#5f419c" d="M377 136q20 2 20 14v190h-20z"/><path stroke="#c9b6f0" stroke-width="2" d="M345 170h52M345 195h52M345 220h52M345 245h52M345 270h52M345 295h52"/>
+<path fill="#fff4e0" d="M430 340V176h20v-18h28v18h20v164z"/><path fill="#d9bfa6" d="M478 158v18h20v164h-20z"/><path stroke="#7d5fb8" stroke-width="4" d="M440 184v156M452 166v174M464 166v174M488 184v156"/>
+<path fill="#4a86a8" d="M690 340L702 118 754 150 764 340z"/><path fill="#2d5f80" d="M738 340L736 139 754 150 764 340z"/><path stroke="#a9d3e2" stroke-width="2" d="M700 165l56 8M698 195l59 7M696 225l63 6M694 255l67 5M692 285l70 4"/><path stroke="#24506c" stroke-width="4" fill="none" d="M704 118L712 70 734 137M712 70L750 148"/>
+<path fill="#8f73c4" d="M784 204h54v136h-54z"/><path fill="#6b4ba8" d="M820 204h18v136h-18z"/><path stroke="#ffe9b0" stroke-width="5" stroke-dasharray="7 9" d="M795 216v120M808 216v120"/>
+<use href="#kicc" x="592" y="345"/>
+<path fill="#5a8a4d" d="M0 330Q80 306 160 326T330 322T520 330T760 326T960 322T1200 328V400H0z"/>
+<path fill="#8d8398" d="M100 352h16v40h-16zM290 352h16v40h-16zM480 352h16v40h-16zM670 352h16v40h-16zM860 352h16v40h-16zM1050 352h16v40h-16z"/><path fill="#d8d0df" d="M0 338h1200v10H0z"/><path fill="#a49aaf" d="M0 348h1200v7H0z"/>
+<use href="#mat" x="395" y="338"/>
+<path fill="#e2a748" d="M0 384Q300 360 620 380T1200 374V470H0z"/><path fill="#c5822f" d="M0 430Q340 404 700 426T1200 416V470H0z"/>
+<use href="#jac" x="92" y="425"/><use href="#aca" x="1070" y="420"/><use href="#aca" transform="translate(300 398) scale(.5)"/>
+<use href="#gir" x="800" y="440"/><use href="#gir" transform="translate(792 418) scale(-.62 .62)"/><use href="#zeb" x="450" y="442"/><use href="#zeb" transform="translate(420 426) scale(-.75 .75)"/>
+<path stroke="#8d5a1e" stroke-width="3" fill="none" d="M220 440l-5-18M224 440v-22M228 440l6-17M620 452l-5-18M624 452v-22M628 452l6-17M960 446l-5-18M964 446v-22M968 446l6-17"/>
+</svg>
+</header>
+
+<main>
+<style>
+.areas{background:var(--soft)}.row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 64px;gap:12px;align-items:center;width:100%;background:none;color:var(--ink);text-align:left;padding:4px 8px;font-weight:600}.row i{height:16px;border-radius:4px;background:var(--line);display:block}.row.near i{background:var(--yel)}.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}.row[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--vio)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px clamp(24px,5vw,64px)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 22px;margin-top:20px}
+.card{display:flex;flex-direction:column;gap:8px}.card svg{width:100%;display:block;border-radius:10px}.card p{margin:0}.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;background:var(--soft)}.pics img{flex:0 0 100%;width:100%;aspect-ratio:400/260;object-fit:cover;scroll-snap-align:start}.price{font-size:20px;font-weight:700}.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.card .acts>*{flex:1 1 auto}
+</style>
+<section class="band areas"><div class="in two">
+<div><h2>Nearest areas to <span id="dname"></span></h2><p id="tip"></p><p class="note">Approximate straight-line distances from the centre of each area. Nairobi traffic can make short trips slow, so check your route at the time you will travel.</p></div>
+<div id="areas" role="group" aria-label="Filter stays by area"></div>
+</div></section>
+
+<section class="band" id="stays"><div class="in">
+<h2>Stays that fit</h2>
+<div class="filters">
+<label for="max">Most you'll pay per night (KSh)<input id="max" type="number" min="0" step="500" placeholder="Any price"></label>
+<label for="people">Guests<input id="people" type="number" min="1" max="20" value="1"></label>
+<label for="sort">Sort by<select id="sort"><option value="d">Nearest first</option><option value="p">Lowest price first</option></select></label>
+</div>
+<fieldset class="checks" id="needs"><legend>Must have</legend></fieldset>
+<p style="margin-top:18px"><strong id="count" aria-live="polite"></strong> <button class="alt" id="clear">Clear filters</button></p>
+<p class="note" id="enote">Homes marked "Example" are made up to show how the site works. They can't be booked.</p>
+<div class="grid" id="list"></div>
+</div></section>
+
+<style>.host{background:#5b2fa8;color:#fff;--ink:#fff;--bg:#43207f;--line:#c6a8ff;--vio:#ffc629;--on:#24123f}.host form{display:grid;gap:14px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}#mine li{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mine span{flex:1 1 160px}#mine{list-style:none;padding:0}#prev{display:flex;flex-wrap:wrap;gap:10px}#prev div{width:120px}#prev img{display:block;width:120px;height:80px;object-fit:cover;border-radius:8px}#prev button{width:100%;margin-top:6px;padding:6px}</style>
+<section class="band host" id="host"><div class="in two">
+<div><h2>List your home</h2><p>Add the details guests in Nairobi ask about first: water, backup power, parking and Wi-Fi. Guests write to you directly on WhatsApp, or open your Airbnb page.</p>
+<p id="hnote"><strong>This is demo mode, so listings are saved only in your own browser.</strong> Other visitors won't see them until the site is connected to its database.</p>
+<div id="minebox"><h3 style="margin-top:24px">Your listings</h3><ul id="mine"></ul><p id="who" hidden><span id="whom"></span> <button class="alt" id="signout" type="button">Sign out</button></p></div></div>
+<form id="auth" hidden><h3>Sign in to list your home</h3>
+<label for="aemail">Email<input id="aemail" type="email" autocomplete="username" required></label>
+<label for="apassword">Password<input id="apassword" type="password" autocomplete="current-password" minlength="8" required></label>
+<p id="aerr" role="alert" style="margin:0;font-weight:700"></p>
+<div><button id="signin">Sign in</button> <button class="alt" type="button" id="signup">Create account</button></div><p class="note">New here? Enter your email and a password of at least 8 characters, then choose Create account.</p></form>
+<form id="form">
+<label for="ftitle">Name of the home<input id="ftitle" required maxlength="60" placeholder="Sunny one-bedroom near Yaya"></label>
+<div class="pair"><label for="farea">Area<select id="farea"></select></label><label for="fprice">Price per night (KSh)<input id="fprice" type="number" min="1" required></label><label for="fguests">Sleeps<input id="fguests" type="number" min="1" max="20" value="2" required></label></div>
+<fieldset class="checks" id="fneeds"><legend>What it has</legend></fieldset>
+<label for="fdesc">Short description<textarea id="fdesc" rows="3" maxlength="220"></textarea></label>
+<div><label for="fphotos">Photos of your home (up to 5)<input id="fphotos" type="file" accept="image/*" multiple></label><p class="note" style="margin:6px 0">Use your own photos. The first one is the cover. Leave out house numbers, number plates and people.</p><div id="prev"></div></div>
+<div class="pair"><label for="fphone">WhatsApp number<input id="fphone" type="tel" required placeholder="07XX XXX XXX"></label><label for="flink">Airbnb link (optional)<input id="flink" type="url" placeholder="https://www.airbnb.com/rooms/…"></label></div>
+<p class="note" style="margin:0">Your WhatsApp number will be visible to anyone who opens your listing.</p>
+<p id="ferr" role="alert" style="margin:0;font-weight:700"></p>
+<div><button id="fsave">Add listing</button> <button type="button" class="alt" id="fcancel" hidden>Cancel edit</button></div>
+</form></div></section>
+
+<section class="band" id="safety"><div class="in"><h2>Before you pay a host</h2><div class="two">
+<div><h3>Guests</h3><p>Ask for a live video tour and the exact building name. If the home is on Airbnb, book and pay there, because payments made outside it lose its protections. Be wary of anyone rushing you to send a deposit.</p></div>
+<div><h3>Hosts</h3><p>Confirm names, dates and the number of guests in writing. Check that your building allows short stays, and share the gate and door details only once a booking is confirmed.</p></div>
+</div></div></section>
+</main>
+<footer class="band areas"><div class="in"><p style="margin:0"><strong>Kaa Nairobi.</strong> "Kaa" is Swahili for "stay". An independent demo, not affiliated with Airbnb or WhatsApp.</p></div></footer>
+
+<style>dialog{width:min(560px,calc(100vw - 32px));border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#180b2ecc}dialog>*+*{margin-top:14px}</style>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3>
+<div class="pair"><label for="gname">Your name<input id="gname" maxlength="50"></label><label for="gin">Arrive<input id="gin" type="date"></label><label for="gout">Leave<input id="gout" type="date"></label></div>
+<label for="gmsg">Message to the host<textarea id="gmsg" rows="6"></textarea></label>
+<p id="dnote" class="note" role="status"></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" id="wa" target="_blank" rel="noopener">Open in WhatsApp</a><button id="copy" class="alt">Copy message</button><button id="close" class="alt">Close</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ksh=n=>'KSh '+Number(n).toLocaleString('en-KE');
+// Approximate centres: latitude, longitude
+const AREAS={Westlands:[-1.267,36.807],Parklands:[-1.262,36.818],Kilimani:[-1.290,36.787],Kileleshwa:[-1.280,36.783],Lavington:[-1.279,36.768],'City centre':[-1.286,36.823],'South B':[-1.310,36.835],Gigiri:[-1.233,36.810],Runda:[-1.218,36.815],Roysambu:[-1.218,36.887],"Lang'ata":[-1.340,36.760],Karen:[-1.319,36.707],Syokimau:[-1.363,36.930]};
+const DEST=[
+['JKIA airport',[-1.319,36.927],'Good for a late arrival or an early flight. Ask the host about check-in at odd hours.'],
+['the UN offices in Gigiri',[-1.234,36.816],'Good for meetings and embassy visits. Ask about a desk and reliable Wi-Fi.'],
+['the city centre and KICC',[-1.2885,36.823],'Good for conferences, offices and onward buses.'],
+['Westlands nightlife',[-1.265,36.803],'Good for restaurants and late nights. Ask how noisy the street gets at weekends.'],
+['Nairobi National Park',[-1.335,36.779],'Good for a dawn game drive. Ask if a driver can collect you before sunrise.'],
+['the Giraffe Centre',[-1.376,36.744],"Good for families, with Karen's gardens and museums nearby."],
+['Wilson Airport',[-1.321,36.815],'Good for light-aircraft flights to safari camps and the coast.'],
+['the Nairobi Hospital',[-1.296,36.805],'Good for visiting family or attending appointments. Ask about lifts and ground-floor rooms.']];
+const NEEDS=['Fast Wi-Fi','Backup power','Reliable water','Secure parking','Work desk','Lift or ground floor'];
+// area, name, price, sleeps, needs (index), description
+const EX=[['Westlands','High-rise studio with city view',6500,2,[0,1,2,4,5],'Compact studio with a balcony facing the skyline.'],['Kilimani','Two-bedroom by the shops',8200,4,[0,1,2,3,5],'Family flat a short walk from cafés and groceries.'],['Gigiri','Garden cottage for work trips',11000,2,[0,1,2,3,4,5],'Quiet cottage with a proper desk and its own gate.'],['Karen','Leafy guest house',14500,6,[0,2,3,5],'Three bedrooms, a fireplace and a big garden.'],['Syokimau','Airport stopover flat',4200,3,[0,2,3],'Simple, clean flat for a night between flights.'],['South B','Budget room with own bath',2800,2,[0,2],'Private room in a calm residential court.'],["Lang'ata",'Park-side family home',9800,7,[0,1,2,3,5],'Roomy house for early starts to the park.'],['City centre','Loft near the conference halls',5600,2,[0,1,4,5],'Bright loft for a short business visit.'],['Kileleshwa','Quiet one-bedroom with pool',7400,2,[0,1,2,3,4],'Treetop views and a shared pool.'],['Parklands','Three-bedroom for groups',10500,6,[0,1,2,3],'Large living room and a long dining table.'],['Roysambu','Student-friendly bedsitter',2300,1,[0],'Small, tidy and close to matatu stops.'],['Runda','Poolside villa',24000,8,[0,1,2,3,4,5],'Four bedrooms for families and retreats.']].map(([area,title,price,guests,needs,desc],i)=>({kind:['tower','flat','cottage','stone','flat4','court','maison','block','pool','pink','walkup','villa'][i],id:'ex'+i,area,title,price,guests,needs,desc,ex:1}));
+const KEY='kaa-nairobi-listings';let mine=[],shared=[],area='',cur=null,sb=null,user=null,loadErr='';
+const cfg=window.KAA_CONFIG||{},live=!!(cfg.url&&cfg.key);
+if(!live)try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))mine=v}catch{}
+const ss={get(){try{return sessionStorage.getItem('kaa-edit')||''}catch{return''}},set(v){try{sessionStorage.setItem('kaa-edit',v)}catch{}}};
+let edit=mine.some(m=>m.id===ss.get())?ss.get():'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch{return false}};
+const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos(a[0]*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371};
+const dest=()=>DEST[$('dest').value|0],far=a=>km(AREAS[a]||AREAS['City centre'],dest()[1]);
+const boxes=(p)=>NEEDS.map((n,i)=>`<label for="${p}${i}"><input type="checkbox" id="${p}${i}">${n}</label>`).join('');
+const checked=p=>NEEDS.map((_,i)=>i).filter(i=>$(p+i).checked);
+$('dest').innerHTML=DEST.map((d,i)=>`<option value="${i}">${d[0][0].toUpperCase()+d[0].slice(1)}</option>`).join('');
+$('farea').innerHTML=Object.keys(AREAS).sort().map(a=>`<option>${esc(a)}</option>`).join('');
+$('needs').insertAdjacentHTML('beforeend',boxes('n'));$('fneeds').insertAdjacentHTML('beforeend',boxes('f'));
+// Drawn homes, used when a listing has no photo. Patterns come from the big picture at the top.
+const U=(id,x,y,k)=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${k})"/>`,box=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const HILLS='<path fill="#8ea9b8" d="M0 160Q30 112 66 116T122 134Q154 90 194 104T254 134Q286 100 326 112T400 142V215H0z"/>',CITY='<path fill="#9fb0c0" d="M14 104h34v110H14zM54 74h28v140H54zM306 92h34v122h-34zM346 124h40v90h-40z"/><path fill="#8b9db0" d="M36 104h12v110H36zM72 74h10v140H72zM328 92h12v122h-12z"/>',TREES='<path fill="#7da06f" d="M0 158Q28 122 62 146Q98 112 136 142Q184 114 224 142Q264 112 300 142Q348 114 400 150V215H0z"/><path fill="#5f8a55" d="M0 182Q40 150 84 176Q130 152 170 178Q240 154 290 176Q340 152 400 178V215H0z"/>';
+const PLANE='<path fill="#fff" d="M28 42L92 32Q106 31 108 37Q106 43 94 45L74 48 56 70 47 71 56 50 36 52 24 62 18 62 22 46 14 30 21 29z"/><path fill="#a83f24" d="M22 46L14 30 21 29 32 41z"/>';
+const win=(x,y,w,h,lit)=>box(x-1.5,y-1.5,w+3,h+3,'#f1ece2')+box(x,y,w,h,lit?'#f7cf86':'url(#gls)')+`<path fill="#fff" opacity=".45" d="M${x} ${y}h${w*.24}q-1 ${h*.6} -${w*.1} ${h}H${x}zM${x+w} ${y}h-${w*.24}q1 ${h*.6} ${w*.1} ${h}H${x+w}z"/><path stroke="#efe9de" stroke-width="1.2" d="M${x+w/2} ${y}v${h}M${x} ${y+h*.32}h${w}"/>`+box(x-3,y+h+1.5,w+6,2.2,'#d6cfc2')+box(x-2,y+h+3.7,w+4,1.8,'#1c1424','opacity=".22"');
+const bal=(x,y,w,h,lit,i)=>box(x,y,w,h,'#40363d')+box(x+w*.2,y+3,w*.62,h-3,lit?'#eebf74':'url(#gls)')+`<path stroke="#ddd5c8" stroke-width="1.2" d="M${x+w*.51} ${y+3}v${h-3}"/>`+box(x,y,w,3,'#1c1424','opacity=".4"')+(i%3===1?`<path fill="#4b7f4c" d="M${x+3} ${y+h}q-4-9 2-12q6-3 7 4q4 3 0 8z"/>`:i%3===2?box(x+w*.55,y+h*.42,6,7,'#c8553d')+box(x+w*.55+7,y+h*.42,5,9,'#f4efe6'):'')+`<path stroke="#2b2530" stroke-width="1" d="M${x} ${y+h*.52}h${w}${rep(Math.floor(w/4)+1,k=>`M${x+k*4} ${y+h*.52}V${y+h}`)}"/>`+box(x-2,y+h,w+4,3.4,'#e4dccf')+box(x,y+h+3.4,w,2.6,'#1c1424','opacity=".25"');
+const tank=(x,y)=>box(x+2,y,3,8,'#6b6670')+box(x+17,y,3,8,'#6b6670')+`<path fill="#26232b" d="M${x} ${y+2}v-15q11-8 22 0v15z"/><path stroke="#4a4552" d="M${x} ${y-9}h22M${x} ${y-4}h22"/>`;
+const wall=(x,w,f='url(#sto)')=>box(x,196,w,24,f)+box(x-1,193,w+2,4,'#d9d2c5')+`<path stroke="#6b6670" stroke-width=".8" d="M${x} 188h${w}M${x} 184h${w}${rep(Math.floor(w/18)+1,k=>`M${x+k*18} 193v-11`)}"/>`;
+const gate=(x,w)=>box(x,190,w,30,'#2f3b45')+`<path stroke="#52626f" stroke-width="1.4" d="${rep(Math.floor(w/6),k=>`M${x+3+k*6} 190v30`)}M${x} 200h${w}"/>`+box(x-5,186,6,34,'#cfc7ba')+box(x+w-1,186,6,34,'#cfc7ba');
+const boug=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="#3f6d43" d="M-26 8q-2-18 14-18q6-10 18-4q16-3 20 10q6 10-4 14z"/><g fill="#d23f7c"><circle cx="-14" cy="-2" r="5"/><circle cx="-2" cy="-9" r="6"/><circle cx="10" cy="-4" r="6"/><circle cx="20" cy="4" r="5"/><circle cx="-20" cy="6" r="4"/><circle cx="2" cy="4" r="4"/></g><g fill="#ee7aa8"><circle cx="-4" cy="-11" r="2.4"/><circle cx="9" cy="-6" r="2.4"/><circle cx="-15" cy="-4" r="2"/></g></g>`;
+const car=(x,c)=>`<ellipse cx="${x+27}" cy="222" rx="31" ry="3" opacity=".3"/><path fill="${c}" d="M${x} 219v-9q1-4 8-5l7-9q2-2 6-2h15q4 0 7 3l6 8q6 1 6 6v8z"/><path fill="#2c4554" d="M${x+12} 205l5-7q1-1 4-1h4v8zM${x+28} 197h7q3 0 5 2l5 6H${x+28}z"/><g fill="#1c1a20"><circle cx="${x+13}" cy="219" r="5.5"/><circle cx="${x+43}" cy="219" r="5.5"/></g><g fill="#b9b5bd"><circle cx="${x+13}" cy="219" r="2.4"/><circle cx="${x+43}" cy="219" r="2.4"/></g>`;
+const flats=({w=150,n=5,h=30,c='#efe6d6',t='#b7694a',bays=3})=>{const x=200-w/2,top=214-20-n*h,bw=(w-16)/bays;return tank(x+14,top-6)+tank(x+42,top-6)+box(x+w-44,top-18,30,18,c)+box(x,top,w,214-top,c)+box(x+w/2-bw/2-1,top,bw+2,214-top,t)+rep(n,r=>rep(bays,b=>{const X=x+8+b*bw,Y=top+6+r*h,l=(r*2+b*3+n)%5===0;return b===(bays>>1)||bays>3&&b%2?bal(X+2,Y,bw-4,h-10,l,r+b):win(X+bw/2-9,Y+2,18,h-15,l)}))+box(x-3,top-5,w+6,6,'#f6f0e4')+box(x,196,w,18,'#5a4f55')+rep(4,k=>box(x+4+k*(w-14)/3,196,6,18,c))+box(180,193,40,4,'#f6f0e4')+box(190,197,20,17,'url(#gls)')+box(x,top,w,214-top,'url(#shd)')};
+const maison=({c='#f0e7d8',up=1,x=92})=>`<path fill="#1c1424" opacity=".2" d="M${x} 214h222l16 8H${x-6}z"/>`+box(x+148,152,70,62,c)+`<path fill="url(#til)" d="M${x+138} 154l16-24h54l20 24z"/>`+box(x+156,170,54,44,'#7a4a2b')+`<path stroke="#5b3318" stroke-width="1.2" d="M${x+156} 181h54M${x+156} 192h54M${x+156} 203h54M${x+183} 170v44"/>`+box(x+112,62,16,34,'url(#sto)')+box(x+110,59,20,4,'#8b877d')+box(x,100,150,114,c)+box(x,156,150,58,'url(#sto)')+`<path fill="url(#til)" d="M${x-14} 104L${x+22} 66H${x+130}L${x+164} 104z"/><path fill="#7a321b" d="M${x+20} 64h112v4H${x+20}zM${x-14} 103h178v4H${x-14}z"/>`+box(x,107,150,7,'#1c1424','opacity=".25"')+win(x+14,118,30,24)+win(x+108,118,28,24,up)+bal(x+58,116,38,30,0,1)+win(x+12,170,38,28,1)+box(x+66,168,22,46,'#5b3318')+box(x+69,172,16,16,'#7a4a2b')+box(x+69,192,16,18,'#7a4a2b')+`<circle cx="${x+85}" cy="192" r="1.4" fill="#f0c25a"/>`+`<path fill="url(#til)" d="M${x+52} 164l6-10h38l6 10z"/>`+box(x+55,164,4,50,'#f4efe6')+box(x+95,164,4,50,'#f4efe6')+win(x+110,170,26,24)+box(x,100,150,114,'url(#shd)');
+const cottage=()=>`<path fill="#1c1424" opacity=".2" d="M84 214h240l10 8H78z"/>`+box(276,96,16,34,'url(#sto)')+box(100,150,210,64,'#ead9bd')+box(100,196,210,18,'url(#sto)')+`<path fill="url(#til)" d="M80 154L124 104H288L330 154z"/><path fill="#7a321b" d="M122 102h168v4H122zM80 153h250v4H80z"/>`+box(100,157,210,8,'#1c1424','opacity=".3"')+win(114,170,32,24,1)+box(166,166,64,48,'#f4efe6')+rep(4,k=>box(168+k*15.5,169,13,43,k%3?'#f3cc88':'url(#gls)'))+win(256,170,34,24)+rep(5,k=>box(88+k*57,156,5,58,'#6f4424'))+box(80,210,250,8,'url(#wud)')+box(112,200,26,4,'#99653c')+box(114,204,3,8,'#6f4424')+box(133,204,3,8,'#6f4424');
+const villa=()=>box(70,140,150,72,'#f7f3ea')+box(150,78,170,64,'#fbf8f1')+box(220,142,100,70,'url(#wud)')+box(64,134,162,8,'#e2dbcd')+box(142,70,186,9,'#e2dbcd')+rep(4,k=>box(160+k*27,88,25,46,k%2?'#f3cc88':'url(#gls)'))+box(272,88,40,46,'url(#wud)')+`<path fill="none" stroke="#6b7a80" stroke-width="1.4" d="M72 132V116h76v16M72 122h76"/>`+rep(5,k=>box(80+k*27,150,25,60,k===2||k===3?'#f3cc88':'url(#gls)'))+box(238,160,26,52,'#3d2a1c')+box(284,160,24,24,'url(#gls)')+box(70,142,250,7,'#1c1424','opacity=".25"')+`<path fill="url(#pav)" d="M20 212h360l20 48H0z"/><path fill="#f4efe6" d="M66 222h196l14 28H48z"/><path fill="url(#wat)" d="M72 225h184l11 21H57z"/><path stroke="#c9eef2" stroke-width="1.4" fill="none" d="M90 232q10-3 20 0t20 0M170 238q10-3 20 0t20 0M110 242q8-2 16 0"/>`+box(296,226,42,4,'#f4efe6')+`<path stroke="#f4efe6" stroke-width="3" d="M298 228l-10-10M302 230v6M332 230v6"/>`;
+const walkup=({c='#d9a55b',n=3})=>{const top=214-n*42;return tank(120,top-4)+tank(150,top-4)+box(100,top,176,n*42,c)+box(276,top+10,42,n*42-10,'url(#sto)')+rep(n,k=>box(286,top+22+k*42,22,16,'#3b3238')+`<path stroke="#cfc7ba" stroke-width="1.4" d="M286 ${top+30+k*42}h22M293 ${top+22+k*42}v16M301 ${top+22+k*42}v16"/>`)+rep(n,k=>{const y=top+k*42;return box(100,y+4,176,34,'#1c1424','opacity=".16"')+rep(4,b=>box(108+b*43,y+11,13,27,['#2f6f7e','#8a3d2a','#3f6d43','#5b4a8a'][(b+k)%4])+box(125+b*43,y+13,17,13,(b+k)%4===1?'#f7cf86':'url(#gls)')+`<path stroke="#efe9de" d="M${133.5+b*43} ${y+13}v13M${125+b*43} ${y+19}h17"/>`)+(k<n-1?`<path stroke="#3a3340" stroke-width="1.2" d="M98 ${y+25}h180${rep(23,q=>`M${100+q*8} ${y+25}v14`)}"/>`+(k===0?box(180,y+25,9,11,'#f4efe6')+box(191,y+25,8,13,'#c8553d')+box(201,y+25,10,10,'#5f93b8'):''):'')+box(96,y+38,184,4,'#eee5d6')})+box(94,top-5,188,6,'#eee5d6')+box(100,top,218,n*42,'url(#shd)')};
+const block=()=>box(110,56,180,158,'#d8cdbb')+box(104,50,192,8,'#efe7d9')+rep(4,k=>rep(5,b=>win(120+b*34,66+k*29,24,17,(k*3+b)%6===2))+box(110,90+k*29,180,3,'#efe7d9'))+box(110,182,180,32,'#3b3238')+rep(3,b=>box(116+b*60,190,48,24,b===1?'#f3cc88':'url(#gls)')+`<path fill="${['#a83f24','#2f6f7e','#c98a1f'][b]}" d="M${113+b*60} 182h54l4 9H${109+b*60}z"/>`)+box(110,56,180,158,'url(#shd)');
+const KINDS={tower:()=>flats({w:124,n:7,h:24,c:'#dfe3e4',t:'#5c7c8c'}),flat:()=>flats({}),flat4:()=>flats({w:170,n:4,c:'#f3dcae',t:'#a34a2c',bays:4}),pool:()=>flats({w:176,n:5,h:29,c:'#f7f3ea',t:'#8d9a7c',bays:5})+'<path fill="#f4efe6" d="M250 226h118l10 22H238z"/><path fill="url(#wat)" d="M256 229h106l7 16H246z"/>',maison:()=>maison({}),stone:()=>maison({c:'url(#sto)',up:0,x:86}),pink:()=>maison({c:'#e3b79c',x:98}),cottage,villa,walkup:()=>walkup({}),court:()=>walkup({c:'#9fb8a4',n:2}),block};
+const SCENE={'City centre':['eve',U('kicc',60,214,.62),'pav'],Westlands:['day',CITY,'pav'],Parklands:['day',TREES,'pav'],Kilimani:['eve',CITY,'pav'],Kileleshwa:['day',TREES,'grs'],Lavington:['eve',TREES,'grs'],'South B':['day',CITY,'pav'],Gigiri:['day',TREES,'grs'],Runda:['eve',TREES,'grs'],Roysambu:['eve',CITY,'pav'],"Lang'ata":['eve',HILLS,'grs'],Karen:['day',HILLS,'grs'],Syokimau:['day',HILLS+PLANE,'pav']};
+const EXTRA={tower:()=>wall(0,120)+gate(296,60)+wall(362,38)+car(222,'#e8e6e2'),flat:()=>wall(0,92)+boug(70,192,.9)+gate(300,60)+wall(366,34)+car(130,'#8b2f2a'),flat4:()=>wall(0,84,'#d9c7a4')+gate(304,56)+wall(366,34,'#d9c7a4')+car(222,'#b9c2c8'),pool:()=>U('jac',40,226,.62),maison:()=>U('jac',40,226,.7)+boug(118,214,.8)+car(248,'#3e5a78'),stone:()=>U('aca',352,224,.6)+boug(100,212,.9)+boug(210,214,.6),pink:()=>wall(0,82)+boug(60,192)+car(262,'#e8e6e2'),cottage:()=>boug(76,214)+U('aca',350,222,.62)+boug(322,216,.7),villa:()=>U('aca',36,214,.5)+boug(346,208,.9),walkup:()=>U('mat',4,232,.62)+boug(338,214,.8),court:()=>U('mat',306,234,.6)+wall(0,84),block:()=>car(300,'#e8e6e2')};
+const art=(l,i)=>{const [sky,back,gr]=SCENE[l.area]||SCENE['City centre'],k=KINDS[l.kind]?l.kind:l.guests>6?'villa':l.guests>4?['maison','stone','pink'][i%3]:['flat','flat4','tower'][i%3];
+return `<svg viewBox="0 0 400 260" aria-hidden="true"><path fill="url(#${sky})" d="M0 0h400v260H0z"/><g fill="#fff" opacity=".5"><ellipse cx="318" cy="38" rx="34" ry="8"/><ellipse cx="338" cy="31" rx="20" ry="8"/></g>${back}<path fill="${gr==='grs'?'#7f9a55':'url(#pav)'}" d="M0 212h400v48H0z"/>${gr==='grs'?'<path fill="url(#pav)" d="M170 214h58l40 46H130z"/>':'<path fill="#57535c" d="M0 240h400v20H0z"/><path stroke="#e8e2d6" stroke-width="2" stroke-dasharray="18 14" d="M0 251h400"/>'}${KINDS[k]()}${EXTRA[k]()}</svg>`};
+// Host photos: a stored path in the shared database, or image data in demo mode
+const src=p=>/^data:image\/jpeg;base64,/.test(p)?p:cfg.url+'/storage/v1/object/public/photos/'+p.split('/').map(encodeURIComponent).join('/');
+const show=(l,i)=>l.photos?.length?`<div class="pics" tabindex="0" role="group" aria-label="${l.photos.length} photos of ${esc(l.title)}">${l.photos.map((p,k)=>`<img src="${esc(src(p))}" alt="Photo ${k+1} of ${esc(l.title)}" loading="lazy">`).join('')}</div>${l.photos.length>1?`<p class="note">${l.photos.length} photos, swipe to see more</p>`:''}`:art(l,i);
+// Example homes show only until the first real listing is approved
+const homes=()=>{const real=[...mine,...shared.filter(l=>!mine.some(m=>m.id===l.id))];return live&&shared.length?real:[...real,...EX]};
+const draw=()=>{
+const d=dest();$('dname').textContent=d[0];$('tip').textContent=d[2];
+const as=Object.keys(AREAS).map(a=>[a,far(a)]).sort((a,b)=>a[1]-b[1]),top=as.at(-1)[1];
+$('areas').innerHTML=as.map(([a,k],i)=>`<button class="row ${i<3?'near':''}" data-a="${esc(a)}" aria-pressed="${a===area}"><span>${esc(a)}</span><i style="width:${Math.max(2,k/top*100)}%"></i><span>${k.toFixed(1)} km</span></button>`).join('');
+const max=+$('max').value||Infinity,p=+$('people').value||1,need=checked('n'),all=homes();
+const r=all.filter(l=>(!area||l.area===area)&&l.price<=max&&l.guests>=p&&need.every(n=>l.needs.includes(n))).sort((a,b)=>$('sort').value==='p'?a.price-b.price:far(a.area)-far(b.area)||a.price-b.price);
+$('count').textContent=(r.length===1?'1 stay':r.length+' stays')+(area?' in '+area:'')+(r.length?'.':'. Try a higher price, fewer must-haves or another area.')+loadErr;
+$('list').innerHTML=r.map(l=>`<article class="card">${show(l,all.indexOf(l))}<h3>${esc(l.title)}</h3><p><strong>${esc(l.area)}</strong>, about ${far(l.area).toFixed(1)} km from ${esc(d[0])}</p><p class="price">${ksh(l.price)} <small>a night, sleeps ${esc(l.guests)}</small></p><p>${esc(l.desc)}</p><p class="note">${l.needs.map(n=>NEEDS[n]).filter(Boolean).join(', ')||'No extras listed'}</p><p class="note"><strong>${l.ex?'Example':!mine.includes(l)?'Listed by a host':live&&!l.approved?'Yours, waiting for approval':'Your listing'}</strong></p><div class="acts"><button data-c="${esc(l.id)}">Contact host</button>${l.link?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(l.link)}">View on Airbnb</a>`:''}</div></article>`).join('');
+$('enote').hidden=!all.some(l=>l.ex);
+$('mine').innerHTML=mine.map(l=>`<li><span><strong>${esc(l.title)}</strong><br>${esc(l.area)}, ${ksh(l.price)}${live?l.approved?', live':', waiting for approval':''}</span><button class="alt" data-e="${esc(l.id)}">Edit</button><button class="alt" data-d="${esc(l.id)}">Remove</button></li>`).join('')||'<li>None yet. Your first one will appear here and in the search.</li>'};
+const mode=()=>{$('fsave').textContent=edit?'Save changes':'Add listing';$('fcancel').hidden=!edit;ss.set(edit)};
+let pics=[];
+const preview=()=>{$('prev').innerHTML=pics.map((p,i)=>`<div><img src="${esc(p.url||src(p.path))}" alt="Photo ${i+1}"><button type="button" class="alt" data-p="${i}" aria-label="Remove photo ${i+1}">Remove</button></div>`).join('')};
+// Shrinks each photo in the browser, which also drops its hidden location data
+const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,(live?1400:800)/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',live?.82:.7);return{url,blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}};
+$('fphotos').onchange=async e=>{const fs=[...e.target.files];e.target.value='';$('ferr').textContent='';$('fsave').disabled=true;for(const f of fs){if(pics.length>=5){$('ferr').textContent='You can add up to 5 photos.';break}try{pics.push(await shrink(f))}catch{$('ferr').textContent='Could not open '+f.name+'. Try a JPG or PNG.'}}$('fsave').disabled=false;preview()};
+$('prev').onclick=e=>{const i=e.target.dataset.p;if(i==null)return;pics.splice(i,1);preview()};
+const reset=()=>{edit='';pics=[];preview();$('form').reset();$('ferr').textContent='';mode()};
+$('dest').onchange=()=>{area='';draw()};$('go').onclick=()=>$('stays').scrollIntoView();
+for(const i of['max','people'])$(i).oninput=draw;$('sort').onchange=draw;$('needs').onchange=draw;
+$('areas').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;area=area===a?'':a;draw();[...$('areas').children].find(x=>x.dataset.a===a)?.focus()};
+$('clear').onclick=()=>{area='';$('max').value='';$('people').value=1;NEEDS.forEach((_,i)=>$('n'+i).checked=false);draw()};
+// Kenyan numbers: 07…, 01…, 7… or +254… all become 254…
+const phone=s=>{let n=s.replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(/^0[17]\d{8}$/.test(n))n='254'+n.slice(1);else if(/^[17]\d{8}$/.test(n))n='254'+n;return /^254[17]\d{8}$/.test(n)||(/^[1-9]\d{9,14}$/.test(n)&&!n.startsWith('254'))?n:''};
+const airbnb=s=>{try{const u=new URL(s);return u.protocol==='https:'&&/^(www\.)?(airbnb\.[a-z]{2,3}(\.[a-z]{2})?|abnb\.me)$/.test(u.hostname)?u.href:''}catch{return''}};
+$('form').onsubmit=async e=>{e.preventDefault();const ph=phone($('fphone').value),raw=$('flink').value.trim(),link=raw?airbnb(raw):'';
+if(!$('ftitle').value.trim())return $('ferr').textContent='Give the home a name.';
+if(!ph)return $('ferr').textContent='Check the WhatsApp number. A Kenyan number has 10 digits, such as 07XX XXX XXX.';
+if(raw&&!link)return $('ferr').textContent='The Airbnb link should start with https://www.airbnb.com/';
+const l={id:edit||'m'+Date.now(),area:$('farea').value,title:$('ftitle').value.trim(),price:+$('fprice').value,guests:+$('fguests').value,needs:checked('f'),desc:$('fdesc').value.trim(),phone:ph,link,photos:live?[]:pics.map(p=>p.url||p.path)};
+if(live){$('fsave').disabled=true;$('ferr').textContent='Saving…';const {id,desc,...rest}=l,row={...rest,description:desc},old=edit?mine.find(m=>m.id===edit)?.photos||[]:[],store=sb.storage.from('photos'),fresh=[];let error;
+try{for(const p of pics){if(!p.path){const path=user.id+'/'+crypto.randomUUID()+'.jpg',u=await store.upload(path,p.blob,{contentType:'image/jpeg'});if(u.error)throw u.error;fresh.push(path);row.photos.push(path)}else row.photos.push(p.path)}
+({error}=edit?await sb.from('listings').update(row).eq('id',edit):await sb.from('listings').insert(row))}catch(x){error=x}
+const gone=error?fresh:old.filter(p=>!row.photos.includes(p));if(gone.length)await store.remove(gone).catch(()=>{});$('fsave').disabled=false;if(error)return $('ferr').textContent=why(error);reset();$('ferr').textContent='Saved. It will show to guests once it is approved.';return load()}
+mine=edit?mine.map(m=>m.id===edit?l:m):[l,...mine];const ok=save();reset();$('ferr').textContent=ok?'Saved in this browser.':'Added, but this browser could not keep it, so it will go when you close the page. Fewer photos may help.';draw()};
+$('fcancel').onclick=reset;
+$('mine').onclick=async e=>{const d=e.target.dataset;if(d.d){const b=e.target;if(b.textContent==='Remove'){b.textContent='Tap again to remove';return}if(live){const ph=mine.find(m=>m.id===d.d)?.photos||[],{error}=await sb.from('listings').delete().eq('id',d.d);if(error)return $('ferr').textContent=why(error);if(ph.length)await sb.storage.from('photos').remove(ph).catch(()=>{});if(edit===d.d)reset();return load()}
+mine=mine.filter(m=>m.id!==d.d);if(edit===d.d)reset();save();draw()}
+if(d.e){const l=mine.find(m=>m.id===d.e);edit=l.id;$('ftitle').value=l.title;$('farea').value=l.area;$('fprice').value=l.price;$('fguests').value=l.guests;$('fdesc').value=l.desc;$('fphone').value='+'+l.phone;$('flink').value=l.link||'';NEEDS.forEach((_,i)=>$('f'+i).checked=l.needs.includes(i));pics=(l.photos||[]).map(p=>p.startsWith('data:')?{url:p}:{path:p});preview();$('ferr').textContent='';mode();$('ftitle').focus()}};
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric'});
+const link=()=>{if(cur.phone)$('wa').href='https://wa.me/'+cur.phone+'?text='+encodeURIComponent($('gmsg').value)};
+const compose=()=>{const n=$('gname').value.trim(),a=$('gin').value,b=$('gout').value,p=+$('people').value||1;$('gout').min=a||$('gin').min;
+$('dnote').textContent=a&&b&&b<=a?'The leaving date should be after the arrival date.':cur.ex?'This is an example home, so there is no host to message. Homes added by hosts open in WhatsApp.':'WhatsApp opens with this message ready. Nothing is sent until you press send there.';
+$('gmsg').value=`Hello${n?', my name is '+n:''}. I'm interested in "${cur.title}" in ${cur.area}${a?' from '+day(a):''}${b?' to '+day(b):''}, for ${p} ${p===1?'guest':'guests'}. I need to be near ${dest()[0]}. Is it available, and what is the total price?`;link()};
+$('list').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cur=homes().find(l=>l.id===c);$('dt').textContent='Write to the host of '+cur.title;$('wa').hidden=!!cur.ex;$('wa').style.display=cur.ex?'none':'';const t=new Date();$('gin').min=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');compose();$('dlg').showModal()};
+for(const i of['gname','gin','gout'])$(i).oninput=()=>cur&&compose();$('gmsg').oninput=()=>cur&&link();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('gmsg').value);$('dnote').textContent='Message copied.'}catch{$('gmsg').select();$('dnote').textContent='Copy was blocked. The message is selected, so you can copy it yourself.'}};
+$('close').onclick=()=>$('dlg').close();
+// Shared database (Supabase). Used only when config.js is filled in.
+const why=e=>/10 listings/.test(e.message)?'You can have up to 10 listings.':/invalid login/i.test(e.message)?'That email and password do not match an account.':/already registered/i.test(e.message)?'That email already has an account. Choose Sign in.':/password/i.test(e.message)?e.message:/rate limit|not authorized/i.test(e.message)?'Sign-up emails are not set up yet. Please contact the site owner.':/fetch|network/i.test(e.message)?'Could not reach the database. Check your connection and try again.':'That did not work. Please check the details and try again.';
+const COLS='id,title,area,price,guests,needs,description,phone,link,photos,approved';
+const clean=x=>({id:String(x.id),title:x.title,area:AREAS[x.area]?x.area:'City centre',price:+x.price||0,guests:+x.guests||1,needs:(x.needs||[]).map(Number),desc:x.description,phone:/^\d{10,15}$/.test(x.phone)?x.phone:'',link:x.link?airbnb(x.link):'',photos:(x.photos||[]).filter(p=>/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(p)).slice(0,5),approved:x.approved===true});
+let turn=0;
+const load=async()=>{const t=++turn,u=user;try{const q=[sb.from('listings').select(COLS).eq('approved',true).order('created_at',{ascending:false}).limit(500)];if(u)q.push(sb.from('listings').select(COLS).eq('host',u.id).order('created_at',{ascending:false}));
+const a=await Promise.all(q);if(t!==turn)return;for(const x of a)if(x.error)throw x.error;shared=a[0].data.map(clean);mine=u?a[1].data.map(clean):[];loadErr=''}catch{if(t!==turn)return;loadErr=' Could not load the latest listings. Reload to try again.'}draw()};
+const showUser=()=>{$('auth').hidden=!!user;$('form').hidden=$('minebox').hidden=$('who').hidden=!user;$('whom').textContent=user?'Signed in as '+user.email:''};
+if(live){
+$('hnote').innerHTML='<strong>New and edited listings are checked before guests see them.</strong> Sign in to add your home and manage it from any device.';showUser();
+const enter=async make=>{if(!$('auth').reportValidity())return;$('aerr').textContent='One moment…';const c={email:$('aemail').value.trim(),password:$('apassword').value};try{const {data,error}=make?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);$('aerr').textContent=error?why(error):data.session?'':'Check your email to confirm your account, then sign in.';if(!error)$('apassword').value=''}catch(x){$('aerr').textContent=why(x)}};
+$('auth').onsubmit=e=>{e.preventDefault();if(sb)enter(false)};$('signup').onclick=()=>sb&&enter(true);$('signout').onclick=()=>sb.auth.signOut({scope:'local'});
+const lib=document.createElement('script');lib.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+lib.onload=()=>{try{sb=supabase.createClient(cfg.url,cfg.key)}catch{loadErr=' The database settings in config.js look wrong.';return draw()}
+sb.auth.onAuthStateChange((e,s)=>{const was=user?.id;user=s?.user||null;if(e!=='INITIAL_SESSION'&&was===user?.id)return;if(was&&!user)reset();showUser();setTimeout(load,0)})};
+lib.onerror=()=>{loadErr=' Could not load the latest listings. Reload to try again.';draw()};document.head.append(lib)}
+if(!live)mode();else{edit='';mode()}
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
